@@ -1,0 +1,21 @@
+modules:
+  jira:issuePanel:
+    - key: threadsheild-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ThreadSheild
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/ce64e420-c74c-4ca5-8be4-3e6107e3d53e
