@@ -1,0 +1,54 @@
+{
+  "threshold": 0.999534010887146,
+  "record_count": 299158,
+  "accuracy": 0.9999832864238964,
+  "precision": 0.9999866290497266,
+  "recall": 0.9999799437086757,
+  "f1": 0.9999832863680275,
+  "roc_auc": 0.9999965552461395,
+  "pr_auc": 0.9999965107239919,
+  "average_precision": 0.9999931387637483,
+  "specificity": 0.9999866291391171,
+  "sensitivity": 0.9999799437086757,
+  "false_positive_rate": 1.3370860882877945e-05,
+  "false_negative_rate": 2.0056291324316917e-05,
+  "confusion_matrix": {
+    "true_negative": 149577,
+    "false_positive": 2,
+    "false_negative": 3,
+    "true_positive": 149576
+  },
+  "per_class": {
+    "normal_tranco_member": {
+      "precision": 0.9999799438427597,
+      "recall": 0.9999866291391171,
+      "f1-score": 0.999983286479765,
+      "support": 149579.0
+    },
+    "phishing_heuristic_non_member": {
+      "precision": 0.9999866290497266,
+      "recall": 0.9999799437086757,
+      "f1-score": 0.9999832863680275,
+      "support": 149579.0
+    },
+    "accuracy": 0.9999832864238964,
+    "macro avg": {
+      "precision": 0.9999832864462431,
+      "recall": 0.9999832864238964,
+      "f1-score": 0.9999832864238962,
+      "support": 299158.0
+    },
+    "weighted avg": {
+      "precision": 0.9999832864462431,
+      "recall": 0.9999832864238964,
+      "f1-score": 0.9999832864238962,
+      "support": 299158.0
+    }
+  },
+  "checkpoint": "models/tranco_only/best.pt",
+  "dataset": "dataset/processed/tranco_only/test.csv",
+  "threshold_selected_on": "dataset/processed/tranco_only/validation.csv",
+  "evaluation_note": "Untouched test split evaluated after checkpoint and threshold selection. Metrics measure agreement with Tranco-membership heuristic labels, not verified real-world phishing.",
+  "label_semantics": "Tranco registrable-domain membership heuristic",
+  "only_dataset_source": "dataset/raw/tranco/tranco_YZQXG.csv"
+}

@@ -1,0 +1,84 @@
+{
+  "training_mode": "fresh_random_initialization",
+  "label_semantics": "Tranco-membership heuristic; synthetic absent domains are not verified phishing URLs.",
+  "only_dataset_source": "dataset/raw/tranco/tranco_YZQXG.csv",
+  "training": {
+    "best_checkpoint": "models/tranco_only/best.pt",
+    "last_checkpoint": "models/tranco_only/last.pt",
+    "tokenizer_config": "models/tranco_only/tokenizer.json",
+    "history_path": "models/tranco_only/training_history.json",
+    "epochs_completed": 8,
+    "stopped_early": false,
+    "best_validation_f1": 0.9999799392828962,
+    "best_validation_loss": 0.00016183375464862504,
+    "checkpoint_selection_metric": "minimum validation loss",
+    "early_stopping_metric": "minimum validation loss",
+    "device": "mps",
+    "mps_fallback_reason": null,
+    "training_config": {
+      "seed": 42,
+      "batch_size": 512,
+      "epochs": 8,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "gradient_clip_norm": 1.0,
+      "patience": 2,
+      "min_delta": 0.0,
+      "num_workers": 0,
+      "device": "auto",
+      "use_class_weights": true
+    },
+    "model_config": {
+      "vocab_size": 260,
+      "embedding_dim": 64,
+      "num_heads": 4,
+      "num_layers": 2,
+      "feedforward_dim": 256,
+      "max_sequence_length": 192,
+      "dropout": 0.15,
+      "num_classes": 2,
+      "pad_token_id": 0
+    },
+    "training_class_counts": {
+      "0": 699963,
+      "1": 699963
+    },
+    "class_weights": [
+      1.0,
+      1.0
+    ]
+  },
+  "threshold": 0.999534010887146,
+  "parameter_count": 129026,
+  "model_config": {
+    "vocab_size": 260,
+    "embedding_dim": 64,
+    "num_heads": 4,
+    "num_layers": 2,
+    "feedforward_dim": 256,
+    "max_sequence_length": 192,
+    "dropout": 0.15,
+    "num_classes": 2,
+    "pad_token_id": 0
+  },
+  "tokenizer_config": "models/tranco_only/tokenizer.json",
+  "dataset_preparation_report": "dataset/processed/tranco_only/dataset_report.json",
+  "reproducibility": {
+    "seed": 42,
+    "training_config": {
+      "seed": 42,
+      "batch_size": 512,
+      "epochs": 8,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "gradient_clip_norm": 1.0,
+      "patience": 2,
+      "min_delta": 0.0,
+      "num_workers": 0,
+      "device": "auto",
+      "use_class_weights": true
+    }
+  },
+  "validation_metrics_path": "reports/tranco_only/validation_metrics.json",
+  "test_metrics_path": "reports/tranco_only/test_metrics.json"
+}

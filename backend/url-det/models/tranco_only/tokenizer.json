@@ -1,0 +1,10 @@
+{
+  "tokenizer_type": "utf8_byte",
+  "max_length": 192,
+  "vocab_size": 260,
+  "pad_token_id": 0,
+  "unk_token_id": 1,
+  "cls_token_id": 2,
+  "sep_token_id": 3,
+  "byte_offset": 4
+}

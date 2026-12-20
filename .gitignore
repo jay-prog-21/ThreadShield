@@ -74,3 +74,53 @@ __pycache__/
 .coverage
 dist/
 build/
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+**/.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+
+# Large datasets
+*.csv
+backend/image_detector/datasets/
+backend/url-det/dataset/
+
+# Large trained image model files
+backend/image_detector/models/*.joblib
+backend/image_detector/models/*.pkl
+backend/image_detector/models/*.pt
+backend/image_detector/models/*.pth
+backend/image_detector/models/*.onnx
+backend/image_detector/models/*.safetensors
+
+# Training backups and generated archives
+backend/**/backups/
+*.tar.gz
+*.zip
+
+# Generated caches and logs
+.cache/
+*.log
+
+# macOS files
+.DS_Store
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Redundant URL model checkpoint
+backend/url-det/models/tranco_only/last.pt
+
+# Image detector training and evaluation datasets
+backend/image_detector/datasets/
+backend/image_detector/reports/

@@ -1,0 +1,5 @@
+{
+  "threshold": 0.999534010887146,
+  "selection_source": "validation split only",
+  "selection_rule": "validation balanced accuracy; ties prefer higher specificity, then higher threshold"
+}

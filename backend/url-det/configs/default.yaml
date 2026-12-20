@@ -1,0 +1,13 @@
+model:
+  vocab_size: 260
+  embedding_dim: 64
+  num_heads: 4
+  num_layers: 2
+  feedforward_dim: 256
+  max_sequence_length: 192
+  dropout: 0.15
+  num_classes: 2
+  pad_token_id: 0
+
+tokenizer:
+  max_length: 192

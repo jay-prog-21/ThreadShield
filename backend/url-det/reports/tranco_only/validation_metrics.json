@@ -1,0 +1,104 @@
+{
+  "threshold_selection": {
+    "threshold": 0.999534010887146,
+    "selection_metric": "validation balanced accuracy; ties prefer higher specificity, then higher threshold",
+    "balanced_accuracy": 0.9999899694402279,
+    "validation_metrics": {
+      "threshold": 0.999534010887146,
+      "record_count": 299086,
+      "accuracy": 0.9999899694402279,
+      "precision": 0.9999799392828962,
+      "recall": 1.0,
+      "f1": 0.999989969540839,
+      "roc_auc": 0.9999999385371682,
+      "pr_auc": 0.9999999383372071,
+      "average_precision": 0.9999999081458765,
+      "specificity": 0.9999799388804558,
+      "sensitivity": 1.0,
+      "false_positive_rate": 2.0061119544211363e-05,
+      "false_negative_rate": 0.0,
+      "confusion_matrix": {
+        "true_negative": 149540,
+        "false_positive": 3,
+        "false_negative": 0,
+        "true_positive": 149543
+      },
+      "per_class": {
+        "normal_tranco_member": {
+          "precision": 1.0,
+          "recall": 0.9999799388804558,
+          "f1-score": 0.9999899693396147,
+          "support": 149543.0
+        },
+        "phishing_heuristic_non_member": {
+          "precision": 0.9999799392828962,
+          "recall": 1.0,
+          "f1-score": 0.999989969540839,
+          "support": 149543.0
+        },
+        "accuracy": 0.9999899694402279,
+        "macro avg": {
+          "precision": 0.999989969641448,
+          "recall": 0.9999899694402279,
+          "f1-score": 0.9999899694402268,
+          "support": 299086.0
+        },
+        "weighted avg": {
+          "precision": 0.9999899696414483,
+          "recall": 0.9999899694402279,
+          "f1-score": 0.9999899694402268,
+          "support": 299086.0
+        }
+      }
+    }
+  },
+  "metrics_at_selected_threshold": {
+    "threshold": 0.999534010887146,
+    "record_count": 299086,
+    "accuracy": 0.9999899694402279,
+    "precision": 0.9999799392828962,
+    "recall": 1.0,
+    "f1": 0.999989969540839,
+    "roc_auc": 0.9999999385371682,
+    "pr_auc": 0.9999999383372071,
+    "average_precision": 0.9999999081458765,
+    "specificity": 0.9999799388804558,
+    "sensitivity": 1.0,
+    "false_positive_rate": 2.0061119544211363e-05,
+    "false_negative_rate": 0.0,
+    "confusion_matrix": {
+      "true_negative": 149540,
+      "false_positive": 3,
+      "false_negative": 0,
+      "true_positive": 149543
+    },
+    "per_class": {
+      "normal_tranco_member": {
+        "precision": 1.0,
+        "recall": 0.9999799388804558,
+        "f1-score": 0.9999899693396147,
+        "support": 149543.0
+      },
+      "phishing_heuristic_non_member": {
+        "precision": 0.9999799392828962,
+        "recall": 1.0,
+        "f1-score": 0.999989969540839,
+        "support": 149543.0
+      },
+      "accuracy": 0.9999899694402279,
+      "macro avg": {
+        "precision": 0.999989969641448,
+        "recall": 0.9999899694402279,
+        "f1-score": 0.9999899694402268,
+        "support": 299086.0
+      },
+      "weighted avg": {
+        "precision": 0.9999899696414483,
+        "recall": 0.9999899694402279,
+        "f1-score": 0.9999899694402268,
+        "support": 299086.0
+      }
+    }
+  },
+  "checkpoint": "models/tranco_only/best.pt"
+}
