@@ -278,68 +278,6 @@ function App() {
                 {loading ? 'Scanning URL...' : '🔍 Scan URL'}
               </button>
 
-        {!loading && result?.type === 'url' && (
-          <div className="scan-output">
-            <div className="result-status">
-              <span className="result-label">URL Security Verdict</span>
-              <strong
-                className={
-                  String(result.data.prediction || result.data.label)
-                    .toUpperCase() === 'NORMAL'
-                    ? 'safe-text'
-                    : 'danger-text'
-                }
-              >
-                {String(
-                  result.data.prediction || result.data.label || 'UNKNOWN'
-                ).toUpperCase()}
-              </strong>
-            </div>
-
-            <div className="result-grid">
-              <div className="metric-card">
-                <span>Scanned Domain</span>
-                <strong>
-                  {result.data.normalized_registrable_domain || 'N/A'}
-                </strong>
-              </div>
-
-              <div className="metric-card">
-                <span>Tranco Reference Match</span>
-                <strong>
-                  {result.data.predicted_class === 0
-                    ? 'FOUND'
-                    : result.data.predicted_class === 1
-                      ? 'NOT FOUND'
-                      : 'N/A'}
-                </strong>
-              </div>
-
-              <div className="metric-card">
-                <span>Confidence Score</span>
-                <strong>
-                  {percentage(result.data.confidence_score)}
-                </strong>
-              </div>
-
-              <div className="metric-card">
-                <span>Detection Model</span>
-                <strong>Tranco-only</strong>
-              </div>
-            </div>
-
-            <div className="detail-section">
-              <h3>Scanned URL</h3>
-              <p>{result.data.input_url || result.data.url || 'N/A'}</p>
-            </div>
-
-            <div className="result-message">
-              Confidence represents the deterministic Tranco reference-list
-              decision, not certainty that a website is safe or malicious.
-            </div>
-          </div>
-        )}
-
             </>
           ) : (
             <>
@@ -461,7 +399,67 @@ function App() {
             No scan performed yet. Start by entering a URL or selecting an image.
           </div>
         )}
-  
+        {!loading && result?.type === 'url' && (
+          <div className="scan-output">
+            <div className="result-status">
+              <span className="result-label">URL Security Verdict</span>
+              <strong
+                className={
+                  String(result.data.prediction || result.data.label)
+                    .toUpperCase() === 'NORMAL'
+                    ? 'safe-text'
+                    : 'danger-text'
+                }
+              >
+                {String(
+                  result.data.prediction || result.data.label || 'UNKNOWN'
+                ).toUpperCase()}
+              </strong>
+            </div>
+
+            <div className="result-grid">
+              <div className="metric-card">
+                <span>Scanned Domain</span>
+                <strong>
+                  {result.data.normalized_registrable_domain || 'N/A'}
+                </strong>
+              </div>
+
+              <div className="metric-card">
+                <span>Tranco Reference Match</span>
+                <strong>
+                  {result.data.predicted_class === 0
+                    ? 'FOUND'
+                    : result.data.predicted_class === 1
+                      ? 'NOT FOUND'
+                      : 'N/A'}
+                </strong>
+              </div>
+
+              <div className="metric-card">
+                <span>Confidence Score</span>
+                <strong>
+                  {percentage(result.data.confidence_score)}
+                </strong>
+              </div>
+
+              <div className="metric-card">
+                <span>Detection Model</span>
+                <strong>Tranco-only</strong>
+              </div>
+            </div>
+
+            <div className="detail-section">
+              <h3>Scanned URL</h3>
+              <p>{result.data.input_url || result.data.url || 'N/A'}</p>
+            </div>
+
+            <div className="result-message">
+              Confidence represents the deterministic Tranco reference-list
+              decision, not certainty that a website is safe or malicious.
+            </div>
+          </div>
+        )}
         {!loading && result?.type === 'image' && imageResult && (
           <div className="scan-output">
             <div className="result-status">
