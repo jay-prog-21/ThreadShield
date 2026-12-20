@@ -5,19 +5,28 @@ const multer = require("multer");
 
 const app = express();
 
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
-const IMAGE_API = "http://127.0.0.1:8001";
-const URL_API = "http://127.0.0.1:8002";
+const IMAGE_API = process.env.IMAGE_API_URL;
+const URL_API = process.env.URL_API_URL;
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
-app.use(cors({
-    origin: [
-        "http://localhost:5173",
+const allowedOrigins = [
+    "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:3000"
-    ],
+];
+
+app.use(cors({
+    origin: (origin, callback) => {
+        // Allow requests without an Origin header (server-to-server).
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Origin not allowed by CORS"));
+    },
     credentials: true
 }));
 
