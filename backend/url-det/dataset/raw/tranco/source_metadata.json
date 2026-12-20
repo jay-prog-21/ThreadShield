@@ -1,0 +1,18 @@
+{
+  "source": "Tranco research-oriented top sites ranking",
+  "list_id": "YZQXG",
+  "official_list_url": "https://tranco-list.eu/list/YZQXG",
+  "filename": "tranco_YZQXG.csv",
+  "sha256": "516b8b41fd1ffcc583b2862119d773f7eb2f235b69f4f94be113c967f29d8918",
+  "record_count": 1000000,
+  "generated_date_utc": "2026-12-18",
+  "aggregation_period_utc": {
+    "start": "2026-11-19",
+    "end": "2026-12-18"
+  },
+  "list_metadata_retrieved_date_utc": "2026-12-20",
+  "local_file_acquisition_date_utc": null,
+  "retrieval_note": "The original source file did not include its acquisition timestamp. The metadata retrieval date is recorded separately and is not represented as the file download date.",
+  "source_evidence": "Official Tranco list page identifies the list ID, generation date, 30-day aggregation period, and source composition.",
+  "usage_note": "This project uses Tranco membership only as a heuristic label: registrable domains present in this snapshot receive label 0 and synthetic non-members receive label 1. Absence from Tranco is not evidence that a domain is malicious."
+}
