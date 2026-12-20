@@ -91,7 +91,8 @@ __pycache__/
 # Large datasets
 *.csv
 backend/image_detector/datasets/
-backend/url-det/dataset/
+backend/url-det/dataset/**/*.csv
+backend/url-det/dataset/**/*.parquet
 
 # Large trained image model files
 backend/image_detector/models/*.joblib
