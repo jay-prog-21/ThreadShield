@@ -15,7 +15,8 @@ const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const allowedOrigins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "http://localhost:3000"
+    "http://localhost:3000",
+    "https://1kailf2-29xltq74bo-kuln9hz5y--1l9m2ow-25ob6494o4-ob86qhef2.cdn.prod.atlassian-dev.net"
 ];
 
 app.use(cors({
