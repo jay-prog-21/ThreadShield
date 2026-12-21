@@ -19,8 +19,22 @@ MODELS = [
 ]
 
 
+def calculate_sha256(path):
+    digest = hashlib.sha256()
+
+    with path.open("rb") as file:
+        while True:
+            chunk = file.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+
+    return digest.hexdigest()
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN")
+
     if not token:
         raise RuntimeError("GITHUB_TOKEN is missing")
 
@@ -39,7 +53,8 @@ def main():
 
     with urllib.request.urlopen(request, timeout=60) as response:
         release = json.loads(response.read())
-        assets = {asset["name"]: asset for asset in release["assets"]}
+
+    assets = {asset["name"]: asset for asset in release["assets"]}
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
     for name in MODELS:
@@ -47,8 +62,23 @@ def main():
             raise RuntimeError(f"Release asset missing: {name}")
 
         asset = assets[name]
-        expected = asset["digest"].replace("sha256:", "")
+        expected = asset.get("digest")
+
+        if not expected or not expected.startswith("sha256:"):
+            raise RuntimeError(f"Missing SHA-256 release digest: {name}")
+
+        expected = expected.replace("sha256:", "", 1)
         destination = MODEL_DIR / name
+
+        # Reuse an existing model only if its checksum is correct.
+        if destination.is_file():
+            print(f"Checking existing model: {name}", flush=True)
+
+            if calculate_sha256(destination) == expected:
+                print(f"Already verified, skipping: {name}", flush=True)
+                continue
+
+            print(f"Existing model invalid; downloading again: {name}", flush=True)
 
         print(f"Downloading {name}...", flush=True)
 
@@ -62,28 +92,41 @@ def main():
 
         temporary = destination.with_suffix(".download")
         digest = hashlib.sha256()
+        downloaded_size = 0
 
         try:
-            with urllib.request.urlopen(download_request, timeout=600) as response:
+            with urllib.request.urlopen(
+                download_request,
+                timeout=600,
+            ) as response:
                 with temporary.open("wb") as output:
                     while True:
                         chunk = response.read(1024 * 1024)
+
                         if not chunk:
                             break
+
                         output.write(chunk)
                         digest.update(chunk)
+                        downloaded_size += len(chunk)
+
+            if downloaded_size != asset["size"]:
+                raise RuntimeError(
+                    f"File size mismatch for {name}: "
+                    f"expected {asset['size']}, got {downloaded_size}"
+                )
 
             if digest.hexdigest() != expected:
                 raise RuntimeError(f"SHA-256 mismatch: {name}")
 
             os.replace(temporary, destination)
-            print(f"Verified: {name}", flush=True)
+            print(f"Downloaded and verified: {name}", flush=True)
 
         finally:
             if temporary.exists():
                 temporary.unlink()
 
-    print("All five models downloaded and verified.")
+    print("All five models are present and verified.", flush=True)
 
 
 if __name__ == "__main__":
