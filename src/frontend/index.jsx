@@ -3,7 +3,8 @@ import './App.css';
 import logo from '../assets/Futuristic Neon Cybersecurity Shield.png';
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5001'
+  import.meta.env.VITE_API_BASE_URL ||
+  'https://threadshield-api-gateway.onrender.com'
 ).replace(/\/+$/, '');
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
@@ -24,12 +25,21 @@ async function readResponse(response) {
   try {
     data = await response.json();
   } catch {
+    if (!response.ok) {
+      throw new Error(
+        `Request failed (${response.status} ${response.statusText}).`
+      );
+    }
+
     throw new Error('The backend returned an invalid response.');
   }
 
-  if (!response.ok) {
+  if (
+    !response.ok &&
+    !(response.status === 503 && data?.scan_result)
+  ) {
     throw new Error(
-      data.message || data.detail || `Request failed (${response.status}).`
+      data?.message || data?.detail || `Request failed (${response.status}).`
     );
   }
 
@@ -39,6 +49,33 @@ async function readResponse(response) {
 function percentage(value) {
   if (typeof value !== 'number') return 'N/A';
   return `${(value * 100).toFixed(2)}%`;
+}
+
+function imageAssessmentClass(result) {
+  const assessment = result.assessment;
+
+  if (
+    result.structural_anomaly ||
+    [
+      'POTENTIAL_STEGANOGRAPHY',
+      'STRUCTURAL_ANOMALY_DETECTED',
+      'STEGANOGRAPHY_DETECTED'
+    ].includes(assessment)
+  ) {
+    return 'danger-text';
+  }
+
+  if (
+    [
+      'NO_STEGANOGRAPHY_DETECTED_BY_MODELS',
+      'NORMAL'
+    ].includes(assessment) &&
+    result.ml_scan === 'COMPLETE'
+  ) {
+    return 'safe-text';
+  }
+
+  return 'warning-text';
 }
 
 function App() {
@@ -465,13 +502,7 @@ function App() {
             <div className="result-status">
               <span className="result-label">Image Security Assessment</span>
               <strong
-                className={
-                  imageResult.structural_anomaly ||
-                  imageResult.assessment ===
-                    'STEGANOGRAPHY_DETECTED'
-                    ? 'danger-text'
-                    : 'safe-text'
-                }
+                className={imageAssessmentClass(imageResult)}
               >
                 {imageResult.assessment || 'SCAN COMPLETED'}
               </strong>
@@ -493,6 +524,11 @@ function App() {
               </div>
 
               <div className="metric-card">
+                <span>ML Scan Status</span>
+                <strong>{imageResult.ml_scan || 'UNKNOWN'}</strong>
+              </div>
+
+              <div className="metric-card">
                 <span>Models Successful</span>
                 <strong>
                   {imageResult.models_successful ?? 0}/
@@ -500,6 +536,13 @@ function App() {
                 </strong>
               </div>
             </div>
+
+            {imageResult.reason && (
+              <div className="result-message warning-message">
+                <strong>Detection limitation</strong>
+                <p>{imageResult.reason}</p>
+              </div>
+            )}
 
             <div className="detail-section">
               <h3>Primary Detection Model</h3>
@@ -535,9 +578,13 @@ function App() {
                         </small>
                       </div>
                       <div className="model-prediction">
-                        <strong>{model.label}</strong>
+                        <strong>
+                          {model.label || (model.success ? 'Unknown' : 'FAILED')}
+                        </strong>
                         <small>
-                          {percentage(model.steganography_probability)}
+                          {model.success
+                            ? percentage(model.steganography_probability)
+                            : model.error || 'No prediction available'}
                         </small>
                       </div>
                     </div>
@@ -568,18 +615,6 @@ function App() {
               </div>
             )}
 
-            {imageResult.ai_explanation && (
-              <div className="detail-section">
-                <h3>AI Explanation</h3>
-                <p>
-                  {imageResult.ai_explanation.available
-                    ? imageResult.ai_explanation.explanation ||
-                      imageResult.ai_explanation.text ||
-                      'Explanation generated.'
-                    : 'AI explanation unavailable. Main detection results are still available.'}
-                </p>
-              </div>
-            )}
           </div>
         )}
 

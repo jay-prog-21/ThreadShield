@@ -130,3 +130,10 @@ backend/url-det/models/tranco_only/last.pt
 # Image detector training and evaluation datasets
 backend/image_detector/datasets/
 backend/image_detector/reports/
+
+# Generated URL detector datasets
+backend/url-det/dataset/processed/
+
+# Local backup files
+*.before-custom-ui
+src/frontend/index.jsx.backup

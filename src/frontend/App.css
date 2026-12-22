@@ -441,6 +441,12 @@ button:disabled {
   color: #2867a8;
 }
 
+.warning-message {
+  color: #81551b;
+  background: #fff8ed;
+  border-color: #f4dfb9;
+}
+
 /* API result styling */
 
 .scan-output {
@@ -471,6 +477,10 @@ button:disabled {
 
 .danger-text {
   color: #d43d3d;
+}
+
+.warning-text {
+  color: #9a5b08;
 }
 
 .result-grid {
