@@ -4,6 +4,7 @@ import gc
 import json
 import numpy as np
 import joblib
+import sys
 
 from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
 from sklearn.metrics import (
@@ -14,11 +15,15 @@ from sklearn.metrics import (
     roc_auc_score
 )
 
-from engine.feature_extractors import extract_spatial_features
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from spatial_features import extract_spatial_features
 
 
-DATASET = Path("datasets/lsb_dataset_0.1bpp")
-MODEL_DIR = Path("models")
+DATASET = ROOT / "datasets/lsb_dataset_0.1bpp"
+MODEL_DIR = ROOT / "models"
 
 SEED = 42
 N_JOBS = 2

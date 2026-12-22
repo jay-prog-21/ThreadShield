@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from engine.feature_extractors import extract_spatial_features
+from spatial_features import extract_spatial_features
 
 
 ADVANCED_FEATURE_COUNT = 431

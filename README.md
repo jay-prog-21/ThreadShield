@@ -39,8 +39,7 @@ Key capabilities:
 - Image structure and metadata inspection.
 - Detection of suspicious embedded data.
 - LSB (Least Significant Bit) steganography analysis.
-- Machine learning-based image classification.
-- Multiple model architectures for image analysis.
+- 218-feature spatial analysis with a primary Extra Trees classifier.
 - Combined structural and machine learning assessment.
 
 ### 3. Jira Integration
@@ -53,10 +52,6 @@ The interface provides:
 - Image selection and preview.
 - Detection result presentation.
 - Integration with backend detection services.
-
-### 4. AI-Assisted Explanations
-
-A locally hosted language model can be used as an explanatory layer to help interpret image detection results. It is intended to explain model findings rather than replace the detection models.
 
 ---
 
@@ -95,8 +90,7 @@ A locally hosted language model can be used as an explanatory layer to help inte
 | URL Detection | Python, PyTorch |
 | URL Architecture | Transformer-based classifier |
 | Image Detection | Python, scikit-learn, Pillow, NumPy |
-| Image Models | Random Forest, Extra Trees |
-| AI Explanations | Ollama, Qwen |
+| Production Image Model | Extra Trees Classifier |
 | Version Control | Git, GitHub |
 
 ## 📂 Project Structure
@@ -118,7 +112,12 @@ ThreadSheild/
 │   │   └── models/
 │   │
 │   └── image_detector/
-│       ├── engine/
+│       ├── api.py
+│       ├── production_inference.py
+│       ├── spatial_features.py
+│       ├── image_analyzer.py
+│       ├── feature_extractors.py
+│       ├── advanced_features.py
 │       ├── models/
 │       ├── training/
 │       ├── tests/
@@ -137,7 +136,7 @@ ThreadSheild/
 └── README.md
 ```
 
-*Note: Dataset files, virtual environments, and large model artifacts are maintained separately from the Git source repository.*
+*Note: Training datasets, virtual environments, and non-production training artifacts are maintained separately. The compressed primary production model is bundled with the image detector.*
 
 ## ⚙️ Development Setup
 
@@ -174,6 +173,20 @@ pip install -r requirements.txt
 ```
 
 The image detection service has its own Python environment and dependencies. Refer to its project files for the required setup.
+
+### Render deployment
+
+The production image detector bundles the compressed primary model. Other large model artifacts and datasets remain excluded from Git:
+
+- Image detector root directory: `backend/image_detector`
+- Build command: `pip install -r requirements.txt`
+- Start command: `uvicorn api:app --host 0.0.0.0 --port $PORT`
+- The compressed `extra_trees_tuned_v1.joblib.gz` artifact is included in the image detector project; production startup does not download models or require `GITHUB_TOKEN`.
+- `api.py` loads and validates only `extra_trees_tuned_v1` directly; production inference has no separate engine package.
+- Production inference uses the standalone 218-feature and image-structure modules and accepts images up to 2,000,000 pixels.
+- HTTP liveness path: `/health`; readiness path: `/ready`
+
+The Express gateway needs `IMAGE_API_URL` and `URL_API_URL` set to the respective service base URLs. Its CORS policy permits HTTPS `*.atlassian.net` and `*.atlassian-dev.net` origins; set `CORS_ALLOWED_ORIGINS` to a comma-separated list if the Forge resource uses another origin.
 
 ### Jira Development
 

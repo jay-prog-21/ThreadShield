@@ -6,15 +6,19 @@ import numpy as np
 import sys
 
 from pathlib import Path
-from engine.advanced_features import extract_advanced_features
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from advanced_features import extract_advanced_features
+
 from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score,
     f1_score, roc_auc_score, balanced_accuracy_score
 )
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 DATASET = ROOT / "datasets/lsb_dataset_0.1bpp"
 OUTPUT = ROOT / "models"
 REPORTS = ROOT / "reports/advanced_training"

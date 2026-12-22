@@ -502,7 +502,7 @@ if __name__ == "__main__":
 
     if len(sys.argv) != 2:
         print(
-            "Usage: python -m engine.image_analyzer <image_path>"
+            "Usage: python image_analyzer.py <image_path>"
         )
         sys.exit(1)
 

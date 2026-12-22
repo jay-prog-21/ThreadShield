@@ -3,11 +3,11 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from spatial_features import SPATIAL_FEATURE_COUNT, extract_spatial_features
 
 
 LEGACY_FEATURE_COUNT = 71
 STANDARD_FEATURE_COUNT = 203
-SPATIAL_FEATURE_COUNT = 218
 
 def extract_legacy_features(image_path, frame_index=0):
     """
@@ -111,7 +111,7 @@ def _load_grayscale(image_path, frame_index=0):
         pixels = np.asarray(
             image.convert("L"),
             dtype=np.uint8
-        ).copy()
+        )
 
         image_format = image.format
 
@@ -225,157 +225,6 @@ def extract_standard_features(image_path, frame_index=0):
     if result.size != STANDARD_FEATURE_COUNT:
         raise RuntimeError(
             f"Expected {STANDARD_FEATURE_COUNT} features, "
-            f"got {result.size}."
-        )
-
-    if not np.isfinite(result).all():
-        raise ValueError("Feature extraction produced invalid values.")
-
-    return result
-
-
-def extract_spatial_features(image_path, frame_index=0):
-    """
-    Extract the verified 218 statistical and spatial LSB features.
-    Matches training/train_image_detector_spatial.py.
-    """
-    pixels, _ = _load_grayscale(image_path, frame_index)
-
-    features = []
-
-    # 1. Basic pixel statistics
-    features.extend([
-        pixels.mean(),
-        pixels.std(),
-        np.median(pixels),
-        np.percentile(pixels, 25),
-        np.percentile(pixels, 75)
-    ])
-
-    # 2. Pixel intensity histogram
-    histogram, _ = np.histogram(
-        pixels,
-        bins=32,
-        range=(0, 256),
-        density=True
-    )
-    features.extend(histogram)
-
-    # 3. Bit-plane statistics
-    for bit in range(8):
-        plane = (pixels >> bit) & 1
-        features.append(plane.mean())
-
-    # 4. LSB transition statistics
-    lsb = pixels & 1
-
-    horizontal = lsb[:, 1:] != lsb[:, :-1]
-    vertical = lsb[1:, :] != lsb[:-1, :]
-
-    features.extend([
-        horizontal.mean(),
-        vertical.mean()
-    ])
-
-    # 5. Neighbouring pixel differences
-    differences = [
-        np.abs(
-            pixels[:, 1:].astype(np.int16)
-            - pixels[:, :-1].astype(np.int16)
-        ),
-        np.abs(
-            pixels[1:, :].astype(np.int16)
-            - pixels[:-1, :].astype(np.int16)
-        )
-    ]
-
-    for difference in differences:
-        features.extend([
-            difference.mean(),
-            difference.std()
-        ])
-
-        diff_hist, _ = np.histogram(
-            difference,
-            bins=[0, 1, 2, 3, 5, 9, 17, 33, 65, 129, 256],
-            density=True
-        )
-        features.extend(diff_hist)
-
-    # 6. Adjacent even/odd intensity pair imbalance
-    intensity_counts = np.bincount(
-        pixels.ravel(),
-        minlength=256
-    )
-
-    even_counts = intensity_counts[0::2].astype(np.float64)
-    odd_counts = intensity_counts[1::2].astype(np.float64)
-
-    pair_imbalance = (
-        np.abs(even_counts - odd_counts)
-        / (even_counts + odd_counts + 1e-8)
-    )
-
-    features.extend(pair_imbalance)
-
-    # 7. Overall pair-balance statistics
-    features.extend([
-        pair_imbalance.mean(),
-        pair_imbalance.std(),
-        np.median(pair_imbalance),
-        np.percentile(pair_imbalance, 75)
-    ])
-
-    # 8. Local LSB spatial features (8x8 grid)
-    grid_size = 8
-    height, width = lsb.shape
-
-    block_h = height // grid_size
-    block_w = width // grid_size
-
-    if block_h < 2 or block_w < 2:
-        raise ValueError(
-            "Spatial extraction requires an image of at least "
-            "16x16 pixels."
-        )
-
-    local_proportions = []
-    local_horizontal = []
-    local_vertical = []
-
-    for row in range(grid_size):
-        for col in range(grid_size):
-            block = lsb[
-                row * block_h:(row + 1) * block_h,
-                col * block_w:(col + 1) * block_w
-            ]
-
-            local_proportions.append(block.mean())
-            local_horizontal.append(
-                (block[:, 1:] != block[:, :-1]).mean()
-            )
-            local_vertical.append(
-                (block[1:, :] != block[:-1, :]).mean()
-            )
-
-    for values in (
-        local_proportions,
-        local_horizontal,
-        local_vertical
-    ):
-        features.extend([
-            np.mean(values),
-            np.std(values),
-            np.min(values),
-            np.max(values),
-            np.percentile(values, 25)
-        ])
-
-    result = np.asarray(features, dtype=np.float32)
-
-    if result.size != SPATIAL_FEATURE_COUNT:
-        raise RuntimeError(
-            f"Expected {SPATIAL_FEATURE_COUNT} features, "
             f"got {result.size}."
         )
 

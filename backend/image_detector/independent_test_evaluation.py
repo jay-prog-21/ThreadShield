@@ -5,11 +5,7 @@ import joblib
 import numpy as np
 
 from pathlib import Path
-from engine.feature_extractors import (
-    extract_legacy_features,
-    extract_standard_features,
-    extract_spatial_features,
-)
+from feature_extractors import extract_spatial_features
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -27,39 +23,13 @@ OUTPUT_DIR = ROOT / "reports/independent_test"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 EXTRACTORS = {
-    "legacy": extract_legacy_features,
-    "standard": extract_standard_features,
     "spatial": extract_spatial_features,
 }
 
 MODELS = [
     {
-        "name": "random_forest",
-        "file": "lsb_random_forest.joblib",
-        "extractor": "legacy",
-        "features": 71,
-    },
-    {
-        "name": "random_forest_v2",
-        "file": "lsb_random_forest_v2.joblib",
-        "extractor": "standard",
-        "features": 203,
-    },
-    {
-        "name": "random_forest_spatial",
-        "file": "lsb_random_forest_spatial_v1.joblib",
-        "extractor": "spatial",
-        "features": 218,
-    },
-    {
-        "name": "random_forest_tuned_v2",
-        "file": "lsb_random_forest_tuned_v2.joblib",
-        "extractor": "spatial",
-        "features": 218,
-    },
-    {
         "name": "extra_trees_tuned_v1",
-        "file": "lsb_extra_trees_tuned_v1.joblib",
+        "file": "extra_trees_tuned_v1.joblib.gz",
         "extractor": "spatial",
         "features": 218,
     },

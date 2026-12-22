@@ -101,6 +101,11 @@ backend/image_detector/models/*.pt
 backend/image_detector/models/*.pth
 backend/image_detector/models/*.onnx
 backend/image_detector/models/*.safetensors
+backend/image_detector/models/.*.download
+backend/image_detector/models/.*.validated
+backend/image_detector/models/.*.verified.json
+# Keep the compressed production model in version control.
+!backend/image_detector/models/extra_trees_tuned_v1.joblib.gz
 
 # Training backups and generated archives
 backend/**/backups/
